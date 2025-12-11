@@ -23,7 +23,7 @@ export function Header() {
         <div className="flex items-center justify-between h-14 sm:h-16">
           <div className="flex items-center gap-4">
             <Link to="/home" className="flex items-center gap-2 group">
-              <img src="/assets/logo.png" alt="PeerPool" className="w-8 h-8 sm:w-9 sm:h-9" onError={(e) => { e.target.style.display = 'none' }} />
+              <img src="/favicon.svg" alt="PeerPool" className="w-8 h-8 sm:w-9 sm:h-9" />
               <span className="text-lg sm:text-xl font-display font-bold text-white group-hover:text-white/90 transition-colors hidden sm:block">PeerPool</span>
             </Link>
             <nav className="hidden md:flex items-center gap-1">{navLinks.map((link) => <Link key={link.path} to={link.path} className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === link.path ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white hover:bg-white/5'}`}>{link.emoji} {link.label}</Link>)}</nav>
