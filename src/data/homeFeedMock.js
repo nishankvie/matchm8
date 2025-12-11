@@ -31,3 +31,4 @@ export const buddyBadges = {
 
 export default feedPosts
 
+

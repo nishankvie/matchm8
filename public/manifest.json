@@ -1,0 +1,17 @@
+{
+  "name": "PeerPool",
+  "short_name": "PeerPool",
+  "description": "Find study partners, game teammates, or companions for events",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D12",
+  "theme_color": "#0D0D12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+

@@ -15,3 +15,4 @@ export function MemoryCard({ memory, onClick }) {
 
 export default MemoryCard
 
+

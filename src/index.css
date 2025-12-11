@@ -16,7 +16,8 @@
   }
   
   body {
-    @apply font-sans text-white bg-dark antialiased;
+    @apply font-sans text-white antialiased;
+    background-color: #0D0D12;
     min-height: 100vh;
     min-height: 100dvh;
     background: linear-gradient(180deg, #0D0D12 0%, #12121A 50%, #0D0D12 100%);

@@ -17,3 +17,4 @@ export function FriendActivity({ activity, onClick }) {
 
 export default FriendActivity
 
+

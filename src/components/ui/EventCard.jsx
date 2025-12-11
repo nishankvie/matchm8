@@ -27,3 +27,4 @@ export function EventCard({ event, users = [], onClick, variant = 'default' }) {
 
 export default EventCard
 
+

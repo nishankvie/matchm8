@@ -35,6 +35,26 @@ export default {
           800: '#9E2B1A',
           900: '#7A1D10',
         },
+        // Dark theme colors
+        dark: {
+          DEFAULT: '#0D0D12',
+          50: '#2A2A35',
+          100: '#22222C',
+          200: '#1A1A23',
+          300: '#12121A',
+          400: '#0D0D12',
+          500: '#08080C',
+          600: '#050508',
+          700: '#030305',
+          800: '#010102',
+          900: '#000000',
+        },
+        // Mood colors
+        party: '#D946EF',
+        chill: '#00CED1',
+        play: '#22C55E',
+        focus: '#6366F1',
+        social: '#F97316',
         // Neutral grays
         gray: {
           50: '#FAFAFA',
@@ -50,7 +70,6 @@ export default {
         },
       },
       spacing: {
-        // 16px base unit system
         '0.5': '2px',
         '1': '4px',
         '2': '8px',
@@ -72,6 +91,7 @@ export default {
         'md': '12px',
         'lg': '16px',
         'xl': '24px',
+        '2xl': '32px',
         'full': '9999px',
       },
       fontFamily: {
@@ -89,6 +109,20 @@ export default {
         '4xl': ['36px', { lineHeight: '40px' }],
         '5xl': ['48px', { lineHeight: '52px' }],
       },
+      backgroundImage: {
+        // Mood gradients
+        'gradient-party': 'linear-gradient(135deg, #D946EF 0%, #FF7A59 50%, #EC4899 100%)',
+        'gradient-chill': 'linear-gradient(135deg, #00CED1 0%, #22D3EE 50%, #14B8A6 100%)',
+        'gradient-play': 'linear-gradient(135deg, #22C55E 0%, #10B981 50%, #06B6D4 100%)',
+        'gradient-focus': 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #3B82F6 100%)',
+        'gradient-social': 'linear-gradient(135deg, #F97316 0%, #EF4444 50%, #F59E0B 100%)',
+        // Mesh backgrounds
+        'mesh-party': 'radial-gradient(at 50% 0%, rgba(217, 70, 239, 0.15) 0%, transparent 50%), radial-gradient(at 100% 50%, rgba(255, 122, 89, 0.1) 0%, transparent 50%)',
+        'mesh-chill': 'radial-gradient(at 0% 50%, rgba(0, 206, 209, 0.15) 0%, transparent 50%), radial-gradient(at 100% 100%, rgba(34, 211, 238, 0.1) 0%, transparent 50%)',
+        'mesh-play': 'radial-gradient(at 50% 100%, rgba(34, 197, 94, 0.15) 0%, transparent 50%), radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 50%)',
+        'mesh-focus': 'radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%), radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 50%)',
+        'mesh-social': 'radial-gradient(at 50% 50%, rgba(249, 115, 22, 0.15) 0%, transparent 50%), radial-gradient(at 100% 0%, rgba(239, 68, 68, 0.1) 0%, transparent 50%)',
+      },
       boxShadow: {
         'sm': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
         'DEFAULT': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
@@ -96,6 +130,19 @@ export default {
         'lg': '0 12px 24px -6px rgb(0 0 0 / 0.15), 0 8px 12px -6px rgb(0 0 0 / 0.1)',
         'xl': '0 20px 40px -8px rgb(0 0 0 / 0.2)',
         'inner': 'inset 0 2px 4px 0 rgb(0 0 0 / 0.05)',
+        // Neon glow shadows
+        'neon-party': '0 0 20px rgba(217, 70, 239, 0.4), 0 0 40px rgba(217, 70, 239, 0.2)',
+        'neon-chill': '0 0 20px rgba(0, 206, 209, 0.4), 0 0 40px rgba(0, 206, 209, 0.2)',
+        'neon-play': '0 0 20px rgba(34, 197, 94, 0.4), 0 0 40px rgba(34, 197, 94, 0.2)',
+        'neon-focus': '0 0 20px rgba(99, 102, 241, 0.4), 0 0 40px rgba(99, 102, 241, 0.2)',
+        'neon-social': '0 0 20px rgba(249, 115, 22, 0.4), 0 0 40px rgba(249, 115, 22, 0.2)',
+      },
+      ringColor: {
+        party: '#D946EF',
+        chill: '#00CED1',
+        play: '#22C55E',
+        focus: '#6366F1',
+        social: '#F97316',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
@@ -125,5 +172,3 @@ export default {
   },
   plugins: [],
 }
-
-

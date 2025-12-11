@@ -84,3 +84,4 @@ function DiscoverFriendsRow({ friends, title = "Discover New Friends" }) {
 
 export default DiscoverFriendsRow
 
+
