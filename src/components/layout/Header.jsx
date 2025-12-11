@@ -1,109 +1,38 @@
 /**
  * Header Component
- * 
- * Main navigation header with:
- * - Logo and branding
- * - Navigation links
- * - User avatar/actions
- * 
- * Responsive: Collapses to mobile menu on smaller screens
  */
-import { Link, useLocation } from 'react-router-dom'
-import { Bell, MessageCircle, Search, Menu } from 'lucide-react'
-import Avatar from '../ui/Avatar'
-import { currentUser } from '../../data/mockData'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Bell, Settings } from 'lucide-react'
+import { useMood, MOODS } from '../../context/MoodContext'
 
 const navLinks = [
-  { path: '/feed', label: 'Discover' },
-  { path: '/events', label: 'Events' },
-  { path: '/matches', label: 'Matches' },
+  { path: '/home', label: 'Home', emoji: '🏠' },
+  { path: '/events', label: 'Events', emoji: '📅' },
+  { path: '/timeline', label: 'MyTime', emoji: '⏰' },
+  { path: '/hangout', label: 'Hangout', emoji: '✨' },
 ]
 
-function Header({ minimal = false }) {
+export function Header() {
+  const navigate = useNavigate()
   const location = useLocation()
+  const { currentMood, setCurrentMood, moodConfig } = useMood()
   
   return (
-    <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <header className="glass sticky top-0 z-40 border-b border-white/10 safe-top">
       <div className="container-app">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/demo" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg gradient-hero flex items-center justify-center text-white font-bold text-lg">
-              M8
-            </div>
-            <span className="font-display font-bold text-xl text-gray-900 group-hover:text-primary transition-colors">
-              MatchM8
-            </span>
-          </Link>
+        <div className="flex items-center justify-between h-14 sm:h-16">
+          <div className="flex items-center gap-4">
+            <Link to="/home" className="flex items-center gap-2 group">
+              <img src="/assets/logo.png" alt="PeerPool" className="w-8 h-8 sm:w-9 sm:h-9" onError={(e) => { e.target.style.display = 'none' }} />
+              <span className="text-lg sm:text-xl font-display font-bold text-white group-hover:text-white/90 transition-colors hidden sm:block">PeerPool</span>
+            </Link>
+            <nav className="hidden md:flex items-center gap-1">{navLinks.map((link) => <Link key={link.path} to={link.path} className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === link.path ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white hover:bg-white/5'}`}>{link.emoji} {link.label}</Link>)}</nav>
+          </div>
           
-          {!minimal && (
-            <>
-              {/* Desktop Navigation */}
-              <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-                {navLinks.map(link => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`
-                      text-sm font-medium transition-colors
-                      ${location.pathname === link.path 
-                        ? 'text-primary' 
-                        : 'text-gray-600 hover:text-gray-900'
-                      }
-                    `}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-              
-              {/* Actions */}
-              <div className="flex items-center gap-4">
-                {/* Search - Desktop only */}
-                <button 
-                  className="hidden md:flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-full text-gray-500 hover:bg-gray-200 transition-colors"
-                  aria-label="Search"
-                >
-                  <Search className="w-4 h-4" />
-                  <span className="text-sm">Search</span>
-                </button>
-                
-                {/* Notifications */}
-                <button 
-                  className="relative p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"
-                  aria-label="Notifications"
-                >
-                  <Bell className="w-5 h-5" />
-                  <span className="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" />
-                </button>
-                
-                {/* Messages */}
-                <button 
-                  className="relative p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"
-                  aria-label="Messages"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                </button>
-                
-                {/* User Avatar */}
-                <div className="hidden md:block">
-                  <Avatar 
-                    src={currentUser.avatar} 
-                    name={currentUser.name}
-                    size="sm"
-                  />
-                </div>
-                
-                {/* Mobile Menu Button */}
-                <button 
-                  className="md:hidden p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"
-                  aria-label="Open menu"
-                >
-                  <Menu className="w-5 h-5" />
-                </button>
-              </div>
-            </>
-          )}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1">{Object.values(MOODS).map((mood) => <button key={mood.id} onClick={() => setCurrentMood(mood.id)} className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110 ${currentMood === mood.id ? `${mood.gradient} ${mood.shadow} scale-110` : 'bg-white/5 hover:bg-white/10'}`} title={mood.label}><span className="text-base sm:text-lg">{mood.emoji}</span></button>)}</div>
+            <button className="p-2 hover:bg-white/10 rounded-lg transition-colors relative"><Bell className="w-5 h-5 text-white/60" /><span className={`absolute top-1 right-1 w-2 h-2 rounded-full ${moodConfig.gradient}`} /></button>
+          </div>
         </div>
       </div>
     </header>
@@ -111,5 +40,3 @@ function Header({ minimal = false }) {
 }
 
 export default Header
-
-

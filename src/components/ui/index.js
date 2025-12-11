@@ -1,12 +1,12 @@
 /**
  * UI Components Index
- * 
- * Central export point for all reusable UI components.
  */
 export { default as Button } from './Button'
-export { default as Card, CardHeader, CardBody, CardFooter } from './Card'
-export { default as Avatar, AvatarGroup } from './Avatar'
-export { default as Badge } from './Badge'
-export { default as Input } from './Input'
-
-
+export { default as Avatar } from './Avatar'
+export { default as GlassCard, SectionHeader, MoodBadge } from './GlassCard'
+export { default as MoodTile } from './MoodTile'
+export { default as EventCard } from './EventCard'
+export { default as MemoryCard } from './MemoryCard'
+export { default as FriendActivity } from './FriendActivity'
+export { default as TimelineBlock } from './TimelineBlock'
+export { default as DualTileHero } from './DualTileHero'
