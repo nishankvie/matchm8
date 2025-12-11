@@ -18,8 +18,9 @@ function BottomNav() {
   const navigate = useNavigate()
   const { moodConfig } = useMood()
   
-  // Hide on chat detail screen
+  // Hide on chat detail screen and hangout creation wizard
   if (location.pathname.startsWith('/chat/')) return null
+  if (location.pathname.startsWith('/hangout')) return null
   
   return (
     <nav

@@ -186,7 +186,7 @@ function HangoutScreen() {
         ref={formRef}
         className="flex-1 overflow-y-auto overscroll-contain"
         style={{
-          paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 180px)"
+          paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 100px)"
         }}
       >
         <main className="px-4 py-6 max-w-2xl mx-auto w-full">
@@ -430,14 +430,14 @@ function HangoutScreen() {
         </main>
       </div>
       
-      {/* B) Make the footer fixed and always visible ABOVE bottom nav */}
+      {/* B) Make the footer fixed at bottom (BottomNav is hidden on this page) */}
       <footer 
-        className="fixed left-0 right-0 p-4 border-t border-white/10"
+        className="fixed bottom-0 left-0 right-0 p-4 border-t border-white/10"
         style={{
-          bottom: "calc(env(safe-area-inset-bottom, 0px) + 72px)",
-          background: "rgba(13,13,18,0.95)",
-          backdropFilter: "blur(12px)",
-          zIndex: 45
+          paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)",
+          background: "rgba(13,13,18,0.98)",
+          backdropFilter: "blur(16px)",
+          zIndex: 50
         }}
       >
         <div className="max-w-2xl mx-auto">
